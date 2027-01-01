@@ -191,21 +191,21 @@ class StatusMonitorService : Service() {
 
             val iconRes: Int? = when {
                 vpnActive && lockdownActive -> {
-                    if (hideAWhenB) R.drawable.ic_stat_bars else R.drawable.ic_stat_ring_bars
+                    if (hideAWhenB) R.drawable.ic_stat_bars else R.drawable.ic_stat_ring
                 }
                 lockdownActive -> R.drawable.ic_stat_bars
-                vpnActive -> R.drawable.ic_stat_ring
+                vpnActive -> R.drawable.ic_stat_triangle
                 else -> null
             }
 
             if (iconRes != null) {
                 val title = when (iconRes) {
-                    R.drawable.ic_stat_ring_bars -> "状态 A + B"
+                    R.drawable.ic_stat_ring -> "状态 A + B"
                     R.drawable.ic_stat_bars -> "状态 B"
                     else -> "状态 A"
                 }
                 val text = when (iconRes) {
-                    R.drawable.ic_stat_ring_bars -> "通道已激活 · 阻断已锁定"
+                    R.drawable.ic_stat_ring -> "通道已激活 · 阻断已锁定"
                     R.drawable.ic_stat_bars -> "阻断已锁定"
                     else -> "通道已激活"
                 }
@@ -246,7 +246,7 @@ class StatusMonitorService : Service() {
 
         val chStatus = NotificationChannel(
             CHANNEL_STATUS_ICON,
-            "状态图标（○ / || / ○||）",
+            "状态图标（▶ / || / ○）",
             NotificationManager.IMPORTANCE_LOW
         ).apply {
             description = "在状态栏实时显示通道与阻断状态图标"

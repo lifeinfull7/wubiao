@@ -194,9 +194,9 @@ class MainActivity : AppCompatActivity() {
 
         when {
             snap.isVpnActive && snap.isLockdownActive && !hideAWhenB -> {
-                ivCurrentBarIcon.setImageResource(R.drawable.ic_stat_ring_bars)
+                ivCurrentBarIcon.setImageResource(R.drawable.ic_stat_ring)
                 ivCurrentBarIcon.imageTintList = ColorStateList.valueOf(activeColor)
-                tvCurrentBarDesc.text = "状态栏当前显示：○ ||（并存合体图标）"
+                tvCurrentBarDesc.text = "状态栏当前显示：○（空心圆环）"
             }
             snap.isLockdownActive -> {
                 ivCurrentBarIcon.setImageResource(R.drawable.ic_stat_bars)
@@ -204,21 +204,21 @@ class MainActivity : AppCompatActivity() {
                 tvCurrentBarDesc.text = "状态栏当前显示：||（双竖线）"
             }
             snap.isVpnActive -> {
-                ivCurrentBarIcon.setImageResource(R.drawable.ic_stat_ring)
+                ivCurrentBarIcon.setImageResource(R.drawable.ic_stat_triangle)
                 ivCurrentBarIcon.imageTintList = ColorStateList.valueOf(activeColor)
-                tvCurrentBarDesc.text = "状态栏当前显示：○（空心圆环）"
+                tvCurrentBarDesc.text = "状态栏当前显示：▶（实心右三角）"
             }
             else -> {
-                ivCurrentBarIcon.setImageResource(R.drawable.ic_stat_ring_bars)
+                ivCurrentBarIcon.setImageResource(R.drawable.ic_stat_ring)
                 ivCurrentBarIcon.imageTintList = ColorStateList.valueOf(inactiveColor)
                 tvCurrentBarDesc.text = "状态栏当前显示：无"
             }
         }
 
         tvRuleDesc.text = if (hideAWhenB) {
-            "模式 1：开 VPN 显示 ○，开阻断变为 ||"
+            "模式 1：开 VPN 显示 ▶，开阻断变为 ||"
         } else {
-            "模式 2：开 VPN 显示 ○，开阻断在旁边并存显示 ○ ||"
+            "模式 2：开 VPN 显示 ▶，同时开阻断显示 ○"
         }
 
         tvRawDebug.text = if (snap.lockdownError != null) {
