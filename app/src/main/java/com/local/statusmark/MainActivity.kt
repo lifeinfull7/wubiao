@@ -209,9 +209,14 @@ class MainActivity : AppCompatActivity() {
                 tvCurrentBarDesc.text = "状态栏当前显示：▶（实心右三角）"
             }
             else -> {
-                ivCurrentBarIcon.setImageResource(R.drawable.ic_stat_ring)
-                ivCurrentBarIcon.imageTintList = ColorStateList.valueOf(inactiveColor)
-                tvCurrentBarDesc.text = "状态栏当前显示：无"
+                ivCurrentBarIcon.setImageResource(R.drawable.ic_stat_triangle_hollow)
+                if (running) {
+                    ivCurrentBarIcon.imageTintList = ColorStateList.valueOf(activeColor)
+                    tvCurrentBarDesc.text = "状态栏当前显示：▷（空心右三角 · 未连接）"
+                } else {
+                    ivCurrentBarIcon.imageTintList = ColorStateList.valueOf(inactiveColor)
+                    tvCurrentBarDesc.text = "状态栏当前显示：无（监测未运行）"
+                }
             }
         }
 

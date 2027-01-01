@@ -189,30 +189,28 @@ class StatusMonitorService : Service() {
         if (nm != null) {
             nm.cancel(LEGACY_NOTIF_ID_B)
 
-            val iconRes: Int? = when {
+            val iconRes: Int = when {
                 vpnActive && lockdownActive -> {
                     if (hideAWhenB) R.drawable.ic_stat_bars else R.drawable.ic_stat_ring
                 }
                 lockdownActive -> R.drawable.ic_stat_bars
                 vpnActive -> R.drawable.ic_stat_triangle
-                else -> null
+                else -> R.drawable.ic_stat_triangle_hollow
             }
 
-            if (iconRes != null) {
-                val title = when (iconRes) {
-                    R.drawable.ic_stat_ring -> "状态 A + B"
-                    R.drawable.ic_stat_bars -> "状态 B"
-                    else -> "状态 A"
-                }
-                val text = when (iconRes) {
-                    R.drawable.ic_stat_ring -> "通道已激活 · 阻断已锁定"
-                    R.drawable.ic_stat_bars -> "阻断已锁定"
-                    else -> "通道已激活"
-                }
-                nm.notify(NOTIF_ID_STATUS, buildStatusNotification(iconRes, title, text))
-            } else {
-                nm.cancel(NOTIF_ID_STATUS)
+            val title = when (iconRes) {
+                R.drawable.ic_stat_ring -> "状态 A + B"
+                R.drawable.ic_stat_bars -> "状态 B"
+                R.drawable.ic_stat_triangle -> "状态 A"
+                else -> "未连接"
             }
+            val text = when (iconRes) {
+                R.drawable.ic_stat_ring -> "通道已激活 · 阻断已锁定"
+                R.drawable.ic_stat_bars -> "阻断已锁定"
+                R.drawable.ic_stat_triangle -> "通道已激活"
+                else -> "通道未连接"
+            }
+            nm.notify(NOTIF_ID_STATUS, buildStatusNotification(iconRes, title, text))
         }
 
         sendStateBroadcast()
@@ -246,7 +244,7 @@ class StatusMonitorService : Service() {
 
         val chStatus = NotificationChannel(
             CHANNEL_STATUS_ICON,
-            "状态图标（▶ / || / ○）",
+            "状态图标（▷ / ▶ / || / ○）",
             NotificationManager.IMPORTANCE_LOW
         ).apply {
             description = "在状态栏实时显示通道与阻断状态图标"

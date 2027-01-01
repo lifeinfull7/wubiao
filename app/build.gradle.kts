@@ -11,8 +11,8 @@ android {
         applicationId = "com.local.statusmark"
         minSdk = 26
         targetSdk = 33
-        versionCode = 9
-        versionName = "1.0.08"
+        versionCode = 10
+        versionName = "1.0.09"
     }
 
     signingConfigs {
